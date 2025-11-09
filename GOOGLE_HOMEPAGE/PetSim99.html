@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Simulator 99 Shop</title>
+  <style>
+    .huge-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 20px;
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 0 25px rgba(128, 0, 255, 0.25);
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 30px;
+    }
+
+    .huge-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 40px rgba(128, 0, 255, 0.45);
+    }
+
+    .huge-card img {
+        width: 120px;
+        border-radius: 12px;
+        margin: 10px 0;
+    }
+
+    .huge-card h3 {
+        font-size: 1.2em;
+        margin: 10px 0 15px;
+    }
+
+    .top-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8em;
+        color: #d6b3ff;
+        margin-bottom: 8px;
+    }
+
+    .value-up {
+        color: #4eff91;
+    }
+
+    .demand {
+        color: #6ef7ff;
+    }
+
+    .add-btn {
+        background: linear-gradient(90deg, #6a00ff, #9a6bff);
+        border: none;
+        color: white;
+        font-size: 0.95em;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background: linear-gradient(90deg, #9a6bff, #6ef7ff);
+        transform: scale(1.05);
+    }
+
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(90deg, #1a093d, #0f0624);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+    }
+
+    h1 {
+      background: linear-gradient(to right, #9a6bff, #6ef7ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 3em;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #9a6bff, #6ef7ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .emoji {
+      font-size: 1em;      
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background: linear-gradient(90deg, #6a00ff, #9a6bff);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      padding: 14px 35px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      background: linear-gradient(90deg, #9a6bff, #6ef7ff);
+    }
+
+    @media (max-width: 600px) {
+      button {
+        width: 100%;
+      }
+    }
+
+    
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .category {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category.active {
+      background: linear-gradient(90deg, #9a6bff, #6ef7ff);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pet Simulator 99 Shop</h1>
+
+  <div class="category-bar">
+    <button class="category active" data-section="gems">Gems</button>
+    <button class="category" data-section="gargantuans">Gargantuans</button>
+    <button class="category" data-section="titanics">Titanics</button>
+    <button class="category" data-section="huges">Huges</button>
+    <button class="category" data-section="exclusives">Exclusives</button>
+    <button class="category" data-section="misc">Misc</button>
+    <button class="category" data-section="eggs">Eggs</button>
+  </div>
+
+  
+  <div class="section active" id="gems">
+    <h2><span class="gradient-text">Gems</span> <span class="emoji">💎</span></h2>
+    <div class="buttons">
+      <button onclick="goToPayout('3b Gems')">💎 3b Gems - 5 Euro</button>
+      <button onclick="goToPayout('6b Gems')">💎 6b Gems - 10 Euro</button>
+    </div>
+  </div>
+
+  
+  <div class="section" id="huges">
+    <h2><span class="gradient-text">Huges</span> <span class="emoji">🐾</span></h2>
+    <div class="huge-card">
+        <div class="top-info">
+            <span class="exist">EXIST: 58,005</span>
+            <span class="rap">RAP: 540.31M</span>
+        </div>
+        <img src="https://cdn.discordapp.com/attachments/1106331422127575091/1437144672324685986/latest.png?ex=69122cc6&is=6910db46&hm=9401484eae0146c789e00d14917c5a5d871b9132bc521b11003734d465cabedd&" alt="Huge Pumpkin Cat">
+        <h3>HUGE PUMPKIN CAT</h3>
+        <div class="details">
+            <div><strong>Variant:</strong> Normal</div>
+            <div><strong>Price:</strong> 20 Euro</div>
+            <div><strong>Stock:</strong> <span class="demand">1x</span></div>
+        </div>
+        <button class="add-btn" onclick="goToPayout('Huge Pumpkin Cat')">ADD TO INVENTORY</button>
+    </div>
+
+  </div>
+
+  
+  <div class="section" id="exclusives">
+    <h2><span class="gradient-text">Exclusives</span> <span class="emoji">🐉</span></h2>
+    <div class="buttons">
+      <button onclick="goToPayout('Exclusive Dragon')">🐉 Exclusive Dragon - 75 Lei</button>
+    </div>
+  </div>
+
+  <script>
+    
+    function goToPayout(item) {
+      localStorage.setItem('selectedItem', item);
+      window.location.href = 'payout.html';
+    }
+
+    
+    const categories = document.querySelectorAll('.category');
+    const sections = document.querySelectorAll('.section');
+
+    categories.forEach(button => {
+      button.addEventListener('click', () => {
+        
+        categories.forEach(b => b.classList.remove('active'));
+        
+        button.classList.add('active');
+
+        
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        
+        const target = document.getElementById(button.dataset.section);
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

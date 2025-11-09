@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Successful</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #1a093d, #0f0624);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      background: linear-gradient(to right, #9a6bff, #6ef7ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 3em;
+    }
+
+    p { font-size: 1.2em; margin-top: 10px; }
+
+    .back {
+      margin-top: 30px;
+      background: linear-gradient(90deg, #6a00ff, #9a6bff);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .back:hover {
+      background: linear-gradient(90deg, #9a6bff, #6ef7ff);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✅ Payment Successful!</h1>
+  <p>Thank you for your purchase.</p>
+  <button class="back" onclick="window.location.href='index.html'">Back to Shop</button>
+
+  <script>
+    const item = localStorage.getItem('selectedItem');
+    const username = localStorage.getItem('robloxUsername');
+
+    // send webhook to Discord
+    fetch("YOUR_DISCORD_WEBHOOK_URL", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        embeds: [{
+          title: "💸 Payment Completed!",
+          color: 0x6ef7ff,
+          fields: [
+            { name: "Roblox Username", value: username || "Unknown", inline: true },
+            { name: "Item", value: item || "Unknown", inline: true },
+            { name: "Payment Method", value: "PayPal" }
+          ],
+          timestamp: new Date()
+        }]
+      })
+    });
+
+    // optional: clear storage
+    localStorage.removeItem('selectedItem');
+    localStorage.removeItem('robloxUsername');
+  </script>
+
+</body>
+</html>

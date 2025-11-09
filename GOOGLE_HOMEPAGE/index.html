@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ytai’s Shop</title>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(180deg, #1a093d, #0f0624);
+      font-family: "Poppins", sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; 
+      flex-direction: column;
+    }
+
+   
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #ff7b7b, #79f0ff);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    
+    .socials {
+      position: fixed;
+      top: 22px;
+      right: 30px;
+      display: flex;
+      gap: 25px;
+      z-index: 101;
+    }
+
+    .socials a {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: #79f0ff;
+      transform: scale(1.15);
+    }
+
+    
+    .card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 25px;
+      padding: 60px;
+      box-shadow: 0 0 60px rgba(128, 0, 255, 0.4);
+      backdrop-filter: blur(12px);
+      margin: 150px auto 0 auto; 
+      width: 450px;
+    }
+
+    .card img {
+      width: 260px;
+      border-radius: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin: 15px 0 8px;
+      background: linear-gradient(to right, #9a6bff, #6ef7ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: #c9c9c9;
+      font-size: 1.3em;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: linear-gradient(90deg, #6a00ff, #9a6bff);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      padding: 14px 35px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      background: linear-gradient(90deg, #9a6bff, #6ef7ff);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 90%;
+        padding: 40px;
+      }
+      .card img {
+        width: 200px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="top-bar">
+    🚀 Check out the new Ytai’s Shop landing page! Exciting things are coming soon.
+  </div>
+
+  
+  <div class="socials">
+    <a href="https://discord.gg/sKN5EPJY9e" target="_blank"><i class="fab fa-discord"></i></a>
+    <a href=" https://www.tiktok.com/@bogdilanumaru1" target="_blank"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+
+  <div class="card">
+    <img src="https://cdn.discordapp.com/attachments/1309202887666307214/1435679407866904716/BB89D341-C1A3-4974-9D44-21E332513EDE.png?ex=6910cca4&is=690f7b24&hm=700d7834a9903116e4e52bf99bca61e0151ba22e89280d992d660c166a18e70c&" alt="Shop Icon">
+    <h1>BogBet Cazino</h1>
+    <p>Your #1 Seller for <strong>Pet Simulator 99</strong></p>
+    <div class="buttons">
+      <button onclick="redirectToShop()">Pet Simulator 99</button>
+      <button>Coming soon...</button>
+    </div>
+  </div>
+  <script>
+    function redirectToShop() {
+        window.location.href = "PetSim99.html";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payout Page</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #1a093d, #0f0624);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 50px;
+      text-align: center;
+    }
+
+    h1 {
+      background: linear-gradient(to right, #9a6bff, #6ef7ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 3em;
+      margin-bottom: 30px;
+    }
+
+    .item-card {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      width: 300px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 40px rgba(128,0,255,0.4);
+    }
+
+    .item-name {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+
+    .item-price {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+      color: #c9c9c9;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1em;
+      text-align: center;
+      margin-bottom: 25px;
+      width: 80%;
+    }
+
+    #paypal-button-container {
+      opacity: 0.4;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Payout Page</h1>
+
+  <div class="item-card" id="itemCard">Loading your item...</div>
+
+  <input type="text" id="robloxUsername" placeholder="Enter your Roblox username">
+  <input type="email" id="userEmail" placeholder="Enter your email">
+
+  <div id="paypal-button-container"></div>
+
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=AUiw29w9fmR90yQOnZgNCfwacf8ZN5AwfAN6K9l5gQ5d6L6j-k7SiqmkSmKqgrxalo8KTx7xmbVcA7Pe&currency=EUR"></script>
+  <script>
+    const selectedItem = localStorage.getItem('selectedItem');
+    const prices = { "3b Gems": 5, "6b Gems": 10, "Huge Pumpkin Cat": 20 };
+    const itemCard = document.getElementById('itemCard');
+    const usernameInput = document.getElementById('robloxUsername');
+    const emailInput = document.getElementById('userEmail');
+    const paypalContainer = document.getElementById('paypal-button-container');
+
+    // Display selected item
+    if (selectedItem && prices[selectedItem]) {
+      const price = prices[selectedItem];
+      itemCard.innerHTML = `
+        <div class="item-name">${selectedItem}</div>
+        <div class="item-price">${price} Euro</div>
+      `;
+    } else {
+      itemCard.innerHTML = 'No item selected. Please go back to the shop.';
+    }
+
+    // Enable PayPal button only when username and email are filled
+    function togglePaypalButton() {
+      if (usernameInput.value.trim() && emailInput.value.trim() && selectedItem && prices[selectedItem]) {
+        paypalContainer.style.opacity = '1';
+        paypalContainer.style.pointerEvents = 'auto';
+      } else {
+        paypalContainer.style.opacity = '0.4';
+        paypalContainer.style.pointerEvents = 'none';
+      }
+    }
+
+    usernameInput.addEventListener('input', togglePaypalButton);
+    emailInput.addEventListener('input', togglePaypalButton);
+
+    // Render PayPal button
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        if (!usernameInput.value.trim() || !emailInput.value.trim()) {
+          alert("Please enter your Roblox username and email!");
+          return;
+        }
+        return actions.order.create({
+          purchase_units: [{
+            amount: { value: prices[selectedItem] || 1 },
+            description: selectedItem || "Unknown Item"
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          // Payment completed — send Discord webhook
+          fetch("https://discord.com/api/webhooks/1437153119258546248/hlM-4H6vGRGQFChLw-lMEkFePK3bzHqL2mLRUc6bh1SzXFL_rWyY5kppdkQb7uSR7jDL", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              embeds: [{
+                title: "💸 Payment Completed!",
+                color: 0x6ef7ff,
+                fields: [
+                  { name: "Roblox Username", value: usernameInput.value, inline: true },
+                  { name: "User Email", value: emailInput.value, inline: true },
+                  { name: "Item", value: selectedItem, inline: true },
+                  { name: "PayPal Payer", value: details.payer.email_address, inline: true }
+                ],
+                timestamp: new Date()
+              }]
+            })
+          }).then(() => {
+            alert("Payment successful! Thank you.");
+            // Clear stored data
+            localStorage.removeItem('selectedItem');
+            usernameInput.value = "";
+            emailInput.value = "";
+          }).catch(err => {
+            console.error("Error sending webhook:", err);
+          });
+        });
+      }
+    }).render('#paypal-button-container');
+  </script>
+
+</body>
+</html>
